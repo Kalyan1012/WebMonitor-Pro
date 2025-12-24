@@ -3,7 +3,6 @@ import sqlite3
 from datetime import datetime
 import concurrent.futures
 
-# --- DATABASE SETUP ---
 def init_db():
     conn = sqlite3.connect("monitor_results.db")
     cursor = conn.cursor()
@@ -19,7 +18,7 @@ def init_db():
     conn.commit()
     conn.close()
 
-# --- THE WORKER FUNCTION ---
+
 def check_site(url):
     url = url.strip()
     timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
@@ -29,7 +28,7 @@ def check_site(url):
     except Exception:
         status = "ERROR"
     
-    # Return a tuple of data to be saved in SQL
+    
     return (url, status, timestamp)
 
 def main():
@@ -40,11 +39,11 @@ def main():
 
     print(f"--- Level 3: Checking {len(urls)} sites with SQL Logging ---")
 
-    # Use Threading from Level 2
+
     with concurrent.futures.ThreadPoolExecutor(max_workers=10) as executor:
         results = list(executor.map(check_site, urls))
 
-    # --- SAVE TO SQL ---
+    #  SAVE TO SQL 
     conn = sqlite3.connect("monitor_results.db")
     cursor = conn.cursor()
     # Insert all results into the database at once
